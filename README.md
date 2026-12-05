@@ -18,6 +18,8 @@ The size congruity effect was first reported by Besner and Coltheart (1979). Hen
 Participants will respond more slowly on incongruent trials than on congruent trials. Specifically, the mean reaction time (RT) of correct responses will be higher in the incongruent condition than in the congruent condition. Accuracy is also expected to be lower on incongruent trials.
 
 ## Task design
+![Trial sequence and conditions](images/trial_sequence_and_conditions.png)
+
 ### Trial sequence
 | Step | Screen | Duration |
 |---|---|---|
