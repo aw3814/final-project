@@ -21,7 +21,7 @@ Participants will respond more slowly on incongruent trials than on congruent tr
 ### Trial sequence
 | Step | Screen | Duration |
 |---|---|---|
-| 1 | Fixation cross (+) | random, 0.5–1.5 s (so the digits can't be anticipated) |
+| 1 | Fixation cross (+) | random, 0.5–1.5 s (so appearance of digits can't be anticipated) |
 | 2 | Two digits, one left and one right | until an arrow key is pressed, max 1.5 s (no response = a **miss**) |
 | 3 | Feedback: "Correct!", "Incorrect" or "Too slow!" | 1 s, **practice block only** |
 | 4 | Blank screen (inter-trial interval) | 0.5 s |
@@ -33,6 +33,39 @@ The physically bigger digit is shown at a text height of 0.4 and the smaller one
 |---|---|---|
 | Congruent | bigger | big **8**, small 3 |
 | Incongruent | smaller | small 8, big **3** |
+
+The two digits are never equal, and the physical size difference is the same on every trial, so the only thing that differs between conditions is whether numerical and physical size agree.
+
+### Trials and blocks
+| Block | Trials | Feedback |
+|---|---|---|
+| Practice | 8 | yes |
+| Main block 1 | 32 | no |
+| Main block 2 | 32 | no |
+
+There are **64 main trials** (32 congruent, 32 incongruent), plus 8 practice trials. A break screen appears between the two main blocks. The whole session takes about 4 minutes.
+
+**Conditions files:** Trial information is loaded from the two .csv files in experiment/. The main file uses 8 digit pairs: 1–3, 2–4, 3–6, 4–7, 1–6, 2–8, 3–9 and 5–8. Each pair appears in all four combinations of condition (congruent or incongruent) and side (larger number on the left or right), giving 8 × 2 × 2 = 32 trials. The practice file uses two different pairs (2–6 and 5–9) in the same four combinations.
+
+**Randomization:** At the start of each block, the trials from the conditions file are shuffled into a new random order, so the two main blocks contain the same 32 trials in a different order. 
+
+**Counterbalancing:** Each of the 8 digit pairs appears in all four combinations of condition (congruent or incongruent) and side (larger number on the left or on the right). This means congruent and incongruent trials use exactly the same digit pairs, so any RT difference can't come from the numbers themselves. In each condition, the correct answer is also the left arrow on half the trials and the right arrow on the other half, so a preference for one key or hand can't create a difference between conditions. As a result, the condition can't be predicted from the digits, their positions or the correct key.
+
+### Installation
+This project was developed with:
+- PsychoPy v2026.2.3
+- Python 3.11 
+- pandas, numpy and matplotlib 
+
+Download and install the PsychoPy app on your PC for free from [psychopy.org/download.html](https://www.psychopy.org/download.html). It includes Python and every package this project uses, so nothing else needs to be installed.
+
+### Response keys
+| Key | Meaning |
+|---|---|
+| ← Left arrow | the left digit looks bigger |
+| → Right arrow | the right digit looks bigger |
+| Enter | continue from an instruction or break screen |
+| Escape | quit the experiment at any time (data from finished trials is kept) |
 
 ## How to run the experiment
 1. Open PsychoPy and switch to the Coder window.
@@ -64,3 +97,26 @@ Each data file has **one row per trial**, including the practice trials (72 rows
 | `rt` | reaction time in **seconds**, from when the digits appeared to the key press | e.g. `0.452`; `NA` for a miss |
 | `correct` | whether the response was correct (misses count as incorrect) | `1` = correct, `0` = incorrect |
 | `fix_time` | how long the fixation cross was shown before the digits, in **seconds** | `0.5`–`1.5` |
+
+## How to run the analysis
+Run the analysis **after** all participants have completed the task. It reads every file in `data/` and combines them.
+1. In PsychoPy Coder, open `analysis/analyze_data.py` and click **Run**.
+2. The script prints a summary in the output window (how many files and trials it found, how many trials were removed, and the size of the congruity effect). It then shows each figure; close a figure's window to continue to the next.
+
+### Cleaning rules
+1. Practice trials are removed.
+2. Misses (no response within 2 s) count as errors for accuracy and are removed from the RT analysis.
+3. Only correct trials are used for the RT analysis.
+4. RTs faster than 200 ms are removed as anticipations. RTs can't be slower than 1500 ms, because the response window ends there.
+
+Accuracy is calculated from all main trials. Mean RT, SD and SE are calculated for each participant, and the group summary averages the participants' means.
+
+**Files produced:**
+| File | Contents |
+|---|---|
+| `results/tables/summary_by_participant.csv` | one row per participant per condition: mean RT, SD and SE of RT (ms), number of RT trials, accuracy, number of trials |
+| `results/tables/summary_by_condition.csv` | one row per condition: group mean RT, SD and SE across participants (ms), mean accuracy, number of participants |
+| `results/figures/rt_by_condition.png` | bar chart of mean RT by condition, with SE error bars and one line per participant |
+| `results/figures/rt_distribution.png` | histogram of correct-trial RTs for each condition |
+
+SD and SE across participants need at least two participants. With only one data file, those columns are empty and the bar chart has no error bars.
