@@ -1,0 +1,9 @@
+left_digit,right_digit,left_size,right_size,condition,correct_key
+6,2,big,small,congruent,left
+2,6,small,big,congruent,right
+6,2,small,big,incongruent,right
+2,6,big,small,incongruent,left
+9,5,big,small,congruent,left
+5,9,small,big,congruent,right
+9,5,small,big,incongruent,right
+5,9,big,small,incongruent,left
