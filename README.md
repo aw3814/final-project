@@ -2,6 +2,8 @@
 
 This is a PsychoPy experiment that tests how a stimulus's numerical value and physical size interact during decision-making. On each trial, two digits appear side by side in different font sizes, and the participant presses the arrow key for the digit that is physically bigger on the screen. On congruent trials, the numerically larger digit is also printed bigger (a big **8** next to a small 3). On incongruent trials, the numerically larger digit is printed smaller (a small 8 next to a big **3**). If numerical value is processed automatically, even when it is irrelevant to the task, it should interfere on incongruent trials and slow responses down. If numerical value is processed only intentionally, when the task requires it, it should not interfere, and responses should be equally fast on congruent and incongruent trials. The repository contains the experiment, the conditions files, a script that cleans and summarizes the data, and the resulting tables and figures.
 
+**Main finding:** across six participants, responses were on average 26.6 ms slower on incongruent than on congruent trials, and every participant showed this effect, supporting the hypothesis that numerical value is processed automatically.
+
 ## Background
 In the classic Stroop effect, people are slower to name the ink colour of a colour word when the word names a different colour. This is because the semantic meaning of the word is processed automatically, producing conflict between the ink color and the word meaning when they are not aligned. The Stroop effect has been extended to numerical values in the size congruity effect. When people compare the physical size of two digits, the digits' numerical values interfere with the judgment, because numerical magnitude is processed automatically, even when it is task-irrelevant.
 
@@ -93,7 +95,7 @@ Each data file has **one row per trial**, including the practice trials (72 rows
 | `right_digit` | digit shown on the right | `1`–`9` |
 | `left_size` | font size of the left digit | `big`, `small` |
 | `right_size` | font size of the right digit | `big`, `small` |
-| `condition` | whether numerical and physical size agree | `congruent`, `incongruent` |
+| `condition` | whether numerical and physical size are aligned | `congruent`, `incongruent` |
 | `correct_key` | the correct response: the side of the physically bigger digit | `left`, `right` |
 | `resp` | the key the participant pressed | `left`, `right`, or `miss` if no key was pressed within 1.5 s |
 | `rt` | reaction time in **seconds**, from when the digits appeared to the key press | e.g. `0.452`; `NA` for a miss |
@@ -121,4 +123,46 @@ Accuracy is calculated from all main trials. Mean RT, SD and SE are calculated f
 | `results/figures/rt_by_condition.png` | bar chart of mean RT by condition, with SE error bars and one line per participant |
 | `results/figures/rt_distribution.png` | histogram of correct-trial RTs for each condition |
 
-SD and SE across participants need at least two participants. With only one data file, those columns are empty and the bar chart has no error bars.
+_Note: At least 2 participants are required to generate the SD and SE across participants. With only one data file, those columns are empty and the bar chart has no error bars._
+
+## Results
+
+Six participants completed the task (64 main trials each, 384 in total). Following the cleaning rules, 7 incorrect responses were removed from the RT analysis, leaving 377 correct trials. No RTs were faster than 200 ms.
+
+**Summary by condition** 
+
+| Condition | Mean RT (ms) | SD (ms) | SE (ms) | Accuracy | n |
+|---|---|---|---|---|---|
+| Congruent | 417.0 | 56.3 | 23.0 | 99.5% | 6 |
+| Incongruent | 443.7 | 58.0 | 23.7 | 96.9% | 6 |
+
+Each participant's mean RT, SD, SE, number of trials and accuracy per condition are in `results/tables/summary_by_participant.csv`, and the group summary above is in `results/tables/summary_by_condition.csv`.
+
+**Summary by participant** (mean RT of correct trials, ms):
+
+| Participant | Congruent | Incongruent |
+|---|---|---|
+| 1 | 421.8 | 440.4 | 
+| 2 | 516.6 | 538.8 | 
+| 3 | 359.3 | 386.8 |
+| 4 | 388.0 | 417.7 |
+| 5 | 436.3 | 482.8 | 
+| 6 | 380.2 | 395.5 | 
+
+The full per-participant results (including SD, SE, number of trials and accuracy) are in `results/tables/summary_by_participant.csv`.
+
+### Main effect: mean RT by condition
+
+![Mean reaction time by condition](results/figures/rt_by_condition.png)
+
+Participants responded on average **26.6 ms slower on incongruent trials** than on congruent trials, which is consistent with the hypothesis that participants have a slower reaction time on incongruent trials compared to congruent trials. The grey lines all slope upwards, showing that the effect was present in every participant. Participants differed a lot in their overall speed (mean RTs from about 360 to 540 ms), but the size congruity effect appeared regardless of their overall speed. Accuracy showed the same pattern, as 6 of the 7 errors were made on incongruent trials, suggesting that the digits' values were processed automatically even though they were irrelevant to the task.
+
+### Distribution of reaction times
+
+![Distribution of reaction times](results/figures/rt_distribution.png)
+
+Both distributions are **right-skewed**. Most responses fell between 300 and 500 ms, with a smaller tail of slower responses. The incongruent distribution is shifted to the right of the congruent one. Congruent responses were more common in the fastest bins (300–400 ms), while incongruent responses were more common from 400 ms upwards, and the slowest responses (above 900 ms) were all incongruent. This shows the congruity effect is a general slowing across many trials, not the result of a few very slow responses.
+
+### Limitations
+
+The sample is small (six participants), and participants were friends and classmates rather than a random sample. The effect was consistent across all participants, but a larger sample would give a more precise estimate of its size.
