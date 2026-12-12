@@ -55,7 +55,15 @@ There are **64 main trials** (32 congruent, 32 incongruent), plus 8 practice tri
 
 **Counterbalancing:** Each of the 8 digit pairs appears in all four combinations of condition (congruent or incongruent) and side (larger number on the left or on the right). This means congruent and incongruent trials use exactly the same digit pairs, so any RT difference can't come from the numbers themselves. In each condition, the correct answer is also the left arrow on half the trials and the right arrow on the other half, so a preference for one key or hand can't create a difference between conditions. As a result, the condition can't be predicted from the digits, their positions or the correct key.
 
-### Installation
+### Response keys
+| Key | Meaning |
+|---|---|
+| ← Left arrow | the left digit looks bigger |
+| → Right arrow | the right digit looks bigger |
+| Enter | continue from an instruction or break screen |
+| Escape | quit the experiment at any time (data from finished trials is kept) |
+
+## Installation
 This project was developed with:
 - PsychoPy v2026.2.3
 - Python 3.11 
@@ -70,14 +78,6 @@ pip install -r requirements.txt
 ```
 
 **Get the project files:** on this page, click the green **Code** button, then **Download ZIP**, and unzip it. Keep the folder structure as it is: the scripts find their files by their position in the project folder, so no file paths need to be changed.
-
-### Response keys
-| Key | Meaning |
-|---|---|
-| ← Left arrow | the left digit looks bigger |
-| → Right arrow | the right digit looks bigger |
-| Enter | continue from an instruction or break screen |
-| Escape | quit the experiment at any time (data from finished trials is kept) |
 
 ## How to run the experiment
 1. Open PsychoPy and switch to the Coder window.
