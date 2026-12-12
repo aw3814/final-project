@@ -5,7 +5,7 @@ time (RT) and accuracy by condition, and saves tables and figures to results/.
 
 Cleaning guidelines:
 1. Practice trials are removed.
-2. Misses (no response within the 2 second response window) count as errors for accuracy
+2. Misses (no response within the 1.5 second response window) count as errors for accuracy
    and are removed from the RT analysis.
 3. Only correct trials are used for the RT analysis.
 4. RTs faster than 200 ms are removed. 
@@ -137,10 +137,10 @@ plt.show()
 # If incongruent RTs are slower, the orange bars sit further to the right.
 bins = np.arange(MIN_RT, MAX_RT + 1, 50)    
 # Bins are the RT ranges the histogram counts trials in (200-250 ms, 250-300 ms, ...).
-# np.arange makes bin edges every 50 ms, from 200 to 2000 ms
+# np.arange makes bin edges every 50 ms, from 200 to 1500 ms
 
 # Draw two histograms on the same graph, one per condition, to compare their RTs.
-plt.figure
+plt.figure()
 congruent_rts = rt_data[rt_data['condition'] == 'congruent']['rt_ms']       # RTs of congruent trials only
 incongruent_rts = rt_data[rt_data['condition'] == 'incongruent']['rt_ms']   # RTs of incongruent trials only
 plt.hist([congruent_rts, incongruent_rts], bins=bins,
