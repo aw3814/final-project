@@ -150,6 +150,9 @@ for block in blocks:
         while trial_clock.getTime() < fix_time:
             fix.draw()
             win.flip()
+            if QUIT_KEY in kb.getKeys([QUIT_KEY]):   # allow escape to quit during fixation
+                win.close()
+                quit()
 
         # Create the two digits with the font sizes from the conditions file
         if row['left_size'] == 'big': # the conditions file indicate which side is printed big on a trial
@@ -167,7 +170,7 @@ for block in blocks:
         kb.clock.reset()
         kb.clearEvents()
         trial_clock.reset()
-        while trial_clock.getTime() < RESPONSE_WINDOW: # keep the digits on screen until a key is pressed or 2 seconds pass
+        while trial_clock.getTime() < RESPONSE_WINDOW: # keep the digits on screen until a key is pressed or 1.5 seconds pass
             left_txt.draw()
             right_txt.draw()
             win.flip()
