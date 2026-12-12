@@ -1,4 +1,4 @@
-## Size Congruity Task
+# Size Congruity Task
 
 This is a PsychoPy experiment that tests how a stimulus's numerical value and physical size interact during decision-making. On each trial, two digits appear side by side in different font sizes, and the participant presses the arrow key for the digit that is physically bigger on the screen. On congruent trials, the numerically larger digit is also printed bigger (a big **8** next to a small 3). On incongruent trials, the numerically larger digit is printed smaller (a small 8 next to a big **3**). If numerical value is processed automatically, even when it is irrelevant to the task, it should interfere on incongruent trials and slow responses down. If numerical value is processed only intentionally, when the task requires it, it should not interfere, and responses should be equally fast on congruent and incongruent trials. The repository contains the experiment, the conditions files, a script that cleans and summarizes the data, and the resulting tables and figures.
 
@@ -63,6 +63,14 @@ This project was developed with:
 
 Download and install the PsychoPy app on your PC for free from [psychopy.org/download.html](https://www.psychopy.org/download.html). It includes Python and every package this project uses, so nothing else needs to be installed.
 
+**Alternative:** if you use your own Python installation, install the packages listed in `requirements.txt`:
+
+```
+pip install -r requirements.txt
+```
+
+**Get the project files:** on this page, click the green **Code** button, then **Download ZIP**, and unzip it. Keep the folder structure as it is: the scripts find their files by their position in the project folder, so no file paths need to be changed.
+
 ### Response keys
 | Key | Meaning |
 |---|---|
@@ -109,7 +117,7 @@ Run the analysis **after** all participants have completed the task. It reads ev
 
 ### Cleaning rules
 1. Practice trials are removed.
-2. Misses (no response within 2 s) count as errors for accuracy and are removed from the RT analysis.
+2. Misses (no response within 1.5 s) count as errors for accuracy and are removed from the RT analysis.
 3. Only correct trials are used for the RT analysis.
 4. RTs faster than 200 ms are removed as anticipations. RTs can't be slower than 1500 ms, because the response window ends there.
 
